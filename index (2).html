@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubharambh Insurance & Investment Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6EC;
+    --ivory-deep:#F3ECDC;
+    --indigo:#1C2B4A;
+    --indigo-deep:#121D33;
+    --gold:#C9972E;
+    --gold-soft:#E4BE72;
+    --maroon:#8B2635;
+    --sage:#4B7355;
+    --ink:#2B2420;
+    --ink-soft:#5C534B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans','Poppins',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    color:var(--indigo);
+    line-height:1.22;
+  }
+  .num{font-family:'Poppins',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+
+  .motif path,.motif circle{vector-effect:non-scaling-stroke;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,246,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(28,43,74,0.1);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-text{font-family:'Fraunces',serif;font-weight:500;font-size:1.18rem;color:var(--indigo);}
+  .brand-text small{display:block;font-family:'Poppins',sans-serif;font-size:0.58rem;letter-spacing:0.12em;color:var(--maroon);font-weight:600;text-transform:uppercase;margin-top:1px;}
+  nav.links{display:flex;gap:28px;font-size:0.95rem;font-weight:500;}
+  nav.links a{position:relative;color:var(--ink);}
+  nav.links a:after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:width .25s ease;}
+  nav.links a:hover:after{width:100%;}
+  .call-pill{
+    display:flex;align-items:center;gap:8px;
+    background:var(--maroon);color:var(--ivory);
+    padding:9px 18px;border-radius:100px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;
+    box-shadow:0 4px 14px rgba(139,38,53,0.28);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .call-pill:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(139,38,53,0.35);}
+  .menu-btn{display:none;background:none;border:none;color:var(--indigo);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--indigo) 0%,var(--indigo-deep) 100%);
+    color:var(--ivory);
+    padding:88px 24px 100px;
+    overflow:hidden;
+  }
+  .hero-motif{position:absolute;top:-40px;right:-40px;width:340px;opacity:0.5;}
+  .hero-motif-left{position:absolute;bottom:-60px;left:-60px;width:260px;opacity:0.22;transform:rotate(18deg);}
+  .hero-inner{position:relative;max-width:1120px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Poppins',sans-serif;font-size:0.78rem;letter-spacing:0.14em;
+    color:var(--gold-soft);text-transform:uppercase;font-weight:600;
+    margin-bottom:22px;
+  }
+  .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold-soft);}
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    color:var(--ivory);
+    max-width:16ch;
+    margin-bottom:22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft);}
+  .hero p.sub{
+    max-width:46ch;font-size:1.08rem;color:#D9DEE9;margin-bottom:38px;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:56px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;border-radius:100px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:0.96rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;border:none;
+  }
+  .btn-gold{background:var(--gold);color:var(--indigo-deep);box-shadow:0 6px 20px rgba(201,151,46,0.35);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,151,46,0.45);}
+  .btn-outline{background:transparent;border:1.5px solid rgba(251,246,236,0.4);color:var(--ivory);}
+  .btn-outline:hover{border-color:var(--ivory);background:rgba(251,246,236,0.08);}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:44px;padding-top:34px;border-top:1px solid rgba(251,246,236,0.14);}
+  .stat .num{font-size:1.9rem;font-weight:700;color:var(--gold-soft);}
+  .stat .label{font-size:0.82rem;color:#B9C0D0;margin-top:2px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 24px;}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center;}
+  .section-head .eyebrow{color:var(--maroon);}
+  .section-head .eyebrow:before{background:var(--maroon);}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);}
+  .section-head p{color:var(--ink-soft);margin-top:14px;font-size:1.02rem;}
+
+  .divider{display:flex;align-items:center;justify-content:center;padding:6px 0 0;}
+  .divider svg{width:120px;}
+
+  /* ---------- services ---------- */
+  .services{max-width:1120px;margin:0 auto;}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .service-card{
+    background:var(--ivory);
+    border:1px solid rgba(28,43,74,0.1);
+    border-radius:18px;padding:34px 28px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(28,43,74,0.1);border-color:transparent;}
+  .service-icon{width:46px;height:46px;margin-bottom:20px;color:var(--maroon);}
+  .service-card h3{font-size:1.18rem;margin-bottom:10px;}
+  .service-card p{color:var(--ink-soft);font-size:0.95rem;}
+
+  /* ---------- why us ---------- */
+  .why{background:var(--ivory-deep);}
+  .why-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;}
+  .why-list{display:flex;flex-direction:column;gap:26px;}
+  .why-item{display:flex;gap:18px;}
+  .why-item .mark{
+    width:40px;height:40px;flex-shrink:0;border-radius:50%;
+    background:var(--indigo);color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;
+  }
+  .why-item h4{font-family:'Fraunces',serif;font-weight:500;color:var(--indigo);font-size:1.12rem;margin-bottom:4px;}
+  .why-item p{color:var(--ink-soft);font-size:0.94rem;}
+  .why-visual{
+    position:relative;background:var(--indigo);border-radius:22px;
+    padding:46px 36px;color:var(--ivory);overflow:hidden;
+  }
+  .why-visual .motif{position:absolute;bottom:-30px;right:-30px;width:200px;opacity:0.18;}
+  .why-visual blockquote{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:1.3rem;position:relative;z-index:1;line-height:1.55;}
+  .why-visual .who{margin-top:22px;font-family:'Poppins',sans-serif;font-size:0.85rem;color:var(--gold-soft);position:relative;z-index:1;}
+
+  /* ---------- process ---------- */
+  .process-track{
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    position:relative;
+  }
+  .process-track:before{
+    content:"";position:absolute;top:26px;left:12.5%;right:12.5%;height:1px;
+    background:repeating-linear-gradient(to right,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px);
+    z-index:0;
+  }
+  .step{position:relative;z-index:1;text-align:center;padding:0 16px;}
+  .step .step-num{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--ivory);border:2px solid var(--gold);
+    color:var(--indigo);font-family:'Poppins',sans-serif;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+    font-size:1.1rem;
+  }
+  .step h4{font-family:'Fraunces',serif;font-weight:500;color:var(--indigo);font-size:1.08rem;margin-bottom:8px;}
+  .step p{color:var(--ink-soft);font-size:0.88rem;}
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:linear-gradient(160deg,var(--indigo) 0%,var(--indigo-deep) 100%);
+    color:var(--ivory);position:relative;overflow:hidden;
+  }
+  .contact-motif{position:absolute;top:-50px;left:-50px;width:280px;opacity:0.12;}
+  .contact-grid{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .contact-info h2{color:var(--ivory);font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:16px;}
+  .contact-info p{color:#D9DEE9;margin-bottom:30px;max-width:42ch;}
+  .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-family:'Poppins',sans-serif;}
+  .contact-line .ic{width:22px;height:22px;color:var(--gold-soft);flex-shrink:0;}
+  .contact-line a{font-weight:600;font-size:1.05rem;}
+  .form-card{
+    background:var(--ivory);border-radius:20px;padding:34px;color:var(--ink);
+    box-shadow:0 24px 50px rgba(0,0,0,0.28);
+  }
+  .form-card h3{font-size:1.2rem;margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.82rem;color:var(--ink-soft);margin-bottom:6px;font-weight:500;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1px solid rgba(28,43,74,0.18);background:var(--ivory-deep);
+    font-family:'Work Sans','Poppins',sans-serif;font-size:0.95rem;color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:80px;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:var(--ivory);}
+  .form-card .btn{width:100%;justify-content:center;margin-top:6px;}
+  .form-note{font-size:0.76rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--indigo-deep);color:#AEB6C6;padding:44px 24px 28px;}
+  .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-brand{display:flex;align-items:center;gap:10px;color:var(--ivory);font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem;}
+  footer .fine{font-size:0.8rem;}
+  footer .fine a{color:var(--gold-soft);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .service-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .process-track{grid-template-columns:1fr 1fr;row-gap:36px;}
+    .process-track:before{display:none;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .service-grid{grid-template-columns:1fr;}
+    .process-track{grid-template-columns:1fr;}
+    .hero{padding:64px 20px 70px;}
+    section{padding:64px 20px;}
+    .hero-stats{gap:28px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#C9972E" stroke-width="1.4"/>
+        <path d="M20 6 L23 16 L34 16 L25 22 L28 33 L20 26 L12 33 L15 22 L6 16 L17 16 Z" fill="#8B2635"/>
+        <circle cx="20" cy="20" r="4" fill="#FBF6EC" stroke="#1C2B4A" stroke-width="1"/>
+      </svg>
+      <span class="brand-text">Shubharambh <small>Insurance &amp; Investment</small></span>
+    </a>
+    <nav class="links">
+      <a href="#services">Our Services</a>
+      <a href="#why">About Us</a>
+      <a href="#process">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call-pill" href="tel:+918600802187">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8Z" fill="currentColor"/></svg>
+      86008 02187
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="hero-motif motif" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#E4BE72" stroke-width="1">
+      <circle cx="150" cy="150" r="120"/>
+      <circle cx="150" cy="150" r="90"/>
+      <circle cx="150" cy="150" r="60"/>
+    </g>
+    <g fill="none" stroke="#E4BE72" stroke-width="1.2">
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(0 150 150)"/>
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(60 150 150)"/>
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(120 150 150)"/>
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(180 150 150)"/>
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(240 150 150)"/>
+      <path d="M150 30 C165 70 190 90 230 105 C190 120 165 140 150 180 C135 140 110 120 70 105 C110 90 135 70 150 30Z" transform="rotate(300 150 150)"/>
+    </g>
+    <circle cx="150" cy="150" r="10" fill="#C9972E"/>
+  </svg>
+  <svg class="hero-motif-left motif" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#E4BE72" stroke-width="1.2">
+      <circle cx="150" cy="150" r="100"/>
+      <path d="M150 50 C165 90 190 110 230 125 C190 140 165 160 150 200 C135 160 110 140 70 125 C110 110 135 90 150 50Z"/>
+      <path d="M150 50 C165 90 190 110 230 125 C190 140 165 160 150 200 C135 160 110 140 70 125 C110 110 135 90 150 50Z" transform="rotate(90 150 150)"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow">A Trusted Beginning · Pune, Maharashtra</p>
+    <h1>Every dream deserves a strong <em>financial beginning</em></h1>
+    <p class="sub">Life insurance, health insurance and smart investment planning — all under one trusted roof. Choose the right plan to secure your family's future.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="tel:+918600802187">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8Z" fill="currentColor"/></svg>
+        Call Now
+      </a>
+      <a class="btn btn-outline" href="https://wa.me/918600802187?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20insurance%2Finvestment%20plans." target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.4 10-10S17.5 2 12 2Zm0 18c-1.7 0-3.2-.5-4.5-1.3l-.3-.2-3 .9.9-2.9-.2-.3C4 14.9 3.6 13.5 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.4-8.4 8.4Z" fill="currentColor"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">500+</div><div class="label">Happy Families</div></div>
+      <div class="stat"><div class="num">₹1 Crore+</div><div class="label">Cover Arranged</div></div>
+      <div class="stat"><div class="num">100%</div><div class="label">Transparent Advice</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="services">
+    <div class="section-head">
+      <p class="eyebrow">Our Services</p>
+      <h2>The right plan for every stage of life</h2>
+      <p>From protecting your family to growing your wealth — guidance at every step of the way.</p>
+    </div>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><path d="M24 4 8 10v12c0 12 7 19.5 16 22 9-2.5 16-10 16-22V10L24 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 24l5 5 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Life Insurance</h3>
+        <p>Term and endowment plans that give your family a solid financial safety net.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><path d="M24 42s-16-9-16-22c0-6 4.5-10 10-10 3 0 5.5 1.5 6 4 .5-2.5 3-4 6-4 5.5 0 10 4 10 10 0 13-16 22-16 22Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 22h6l2-5 4 10 2-5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Health Insurance</h3>
+        <p>Comprehensive family health cover so medical costs never derail your plans.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><path d="M6 38V18M18 38V10M30 38V24M42 38V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 38h36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Mutual Funds / SIP</h3>
+        <p>Build long-term wealth through disciplined investing suited to your risk appetite.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="26" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 20h32" stroke="currentColor" stroke-width="2"/><path d="M16 12V8M32 12V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Tax-Saving Plans</h3>
+        <p>Choose the right Section 80C options to save tax while your money grows.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6c-8 4-14 4-14 4v14c0 10 6 16 14 18 8-2 14-8 14-18V10s-6 0-14-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 18v12M18 24h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Child Education Plans</h3>
+        <p>Start building a dedicated fund today for your child's education and future.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="2"/><path d="M24 14v10l7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Retirement Planning</h3>
+        <p>Choose the right pension plan today for a stable income after retirement.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 120 16" fill="none"><path d="M0 8h44" stroke="#C9972E" stroke-width="1"/><path d="M60 2c3 3 5 4 9 6-4 2-6 3-9 6-3-3-5-4-9-6 4-2 6-3 9-6Z" fill="#8B2635"/><path d="M76 8h44" stroke="#C9972E" stroke-width="1"/></svg>
+</div>
+
+<!-- ============ WHY US ============ -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div class="why-list">
+      <p class="eyebrow">About Us</p>
+      <h2 style="margin-bottom:8px;">Service built on trust</h2>
+      <p style="color:var(--ink-soft);margin-bottom:12px;">Local experience, personal attention and honest advice — that's who we are.</p>
+
+      <div class="why-item">
+        <div class="mark">✓</div>
+        <div><h4>Experienced, certified advisors</h4><p>Deep expertise across insurance and investments, so you get guidance you can rely on.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">✓</div>
+        <div><h4>Plans built around you</h4><p>Every family's needs are different — your plan is customised to match yours.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">✓</div>
+        <div><h4>Support through claims and beyond</h4><p>We stay with you through claims and ongoing policy care, not just at the point of sale.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">✓</div>
+        <div><h4>Complete transparency</h4><p>No hidden charges, no fine print surprises — just clear, honest information.</p></div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <svg class="motif" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="80" stroke="#E4BE72" stroke-width="1"/><circle cx="100" cy="100" r="55" stroke="#E4BE72" stroke-width="1"/></svg>
+      <blockquote>"Shubharambh isn't just a beginning — it's the first right step, and we take it with you."</blockquote>
+      <div class="who">— Shubharambh Insurance & Investment Services</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="section-head">
+    <p class="eyebrow">How It Works</p>
+    <h2>Get started in 4 simple steps</h2>
+  </div>
+  <div class="process-track">
+    <div class="step"><div class="step-num num">01</div><h4>Free consultation</h4><p>We understand your needs and goals first.</p></div>
+    <div class="step"><div class="step-num num">02</div><h4>Right plan selection</h4><p>We recommend the best fit for your budget and needs.</p></div>
+    <div class="step"><div class="step-num num">03</div><h4>Paperwork & application</h4><p>We handle the process end-to-end, made simple.</p></div>
+    <div class="step"><div class="step-num num">04</div><h4>Ongoing support</h4><p>Service and claims assistance continue after your policy starts.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <svg class="contact-motif motif" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="120" stroke="#E4BE72" stroke-width="1"/><circle cx="150" cy="150" r="85" stroke="#E4BE72" stroke-width="1"/></svg>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="eyebrow" style="color:var(--gold-soft);">Get In Touch</p>
+      <h2>Start your financial beginning today</h2>
+      <p>Call us, message us on WhatsApp, or fill out the form below — we'll get back to you shortly.</p>
+
+      <div class="contact-line">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8Z" fill="currentColor"/></svg>
+        <a href="tel:+918600802187" class="num">+91 86008 02187</a>
+      </div>
+      <div class="contact-line">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.4 10-10S17.5 2 12 2Z" fill="currentColor"/></svg>
+        <a href="https://wa.me/918600802187" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+      <div class="contact-line">
+        <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.2 7-12.5C19 5.4 15.9 2 12 2S5 5.4 5 9.5C5 14.8 12 22 12 22Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span style="font-weight:500;">Pune, Maharashtra</span>
+      </div>
+    </div>
+
+    <form class="form-card" id="leadForm">
+      <h3>Register for a free consultation</h3>
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+      </div>
+      <div class="field">
+        <label for="interest">Service Needed</label>
+        <select id="interest" name="interest">
+          <option>Life Insurance</option>
+          <option>Health Insurance</option>
+          <option>Mutual Funds / SIP</option>
+          <option>Tax-Saving Plans</option>
+          <option>Child Education Plan</option>
+          <option>Retirement Planning</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="msg">Your Message (optional)</label>
+        <textarea id="msg" name="msg" placeholder="Tell us a bit about what you need"></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
+      <p class="form-note">Submitting will connect you directly with us on WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#C9972E" stroke-width="1.4"/><path d="M20 6 L23 16 L34 16 L25 22 L28 33 L20 26 L12 33 L15 22 L6 16 L17 16 Z" fill="#8B2635"/></svg>
+      Shubharambh Insurance & Investment Services
+    </div>
+    <p class="fine">© 2026 Shubharambh Insurance & Investment Services · <a href="tel:+918600802187">86008 02187</a> · All rights reserved</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const interest = document.getElementById('interest').value;
+    const msg = document.getElementById('msg').value.trim();
+    let text = `Hello, this is ${name}.%0aMobile: ${phone}%0aI'd like information about "${interest}".`;
+    if(msg){ text += `%0aMessage: ${msg}`; }
+    window.open(`https://wa.me/918600802187?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
